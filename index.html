@@ -36,8 +36,10 @@ header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding:1
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none}
 .brand i{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--blue),var(--orange),var(--blue));display:grid;place-items:center}
 .brand i::after{content:"";width:12px;height:12px;border-radius:4px;background:var(--surface)}
-.menu{display:flex;gap:8px}
-.menu a{text-decoration:none;color:var(--muted);font-size:15px;padding:6px 12px;border-radius:999px}
+.menu{display:none;position:absolute;right:14px;top:72px;z-index:30;width:min(280px,calc(100vw - 48px));flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 18px;box-shadow:var(--shadow)}
+.menu.open{display:flex}
+.menu a{text-decoration:none;color:var(--muted);font-size:15px;padding:12px 0;border-radius:0;border-bottom:1px solid var(--line)}
+.menu a:last-child{border:0}
 .menu a:hover,.menu a.on{color:var(--blue)}
 .tools{display:flex;gap:8px;align-items:center}
 .ico{width:40px;height:40px;border:0;background:transparent;color:var(--ink);border-radius:50%;font-size:19px;cursor:pointer}
@@ -47,18 +49,14 @@ header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding:1
 .btn:hover{border-color:var(--blue);transform:translateY(-1px)}
 .btn.p{background:linear-gradient(135deg,#4F46E5,#6366F1);color:#F4F6FB;border-color:transparent}
 .btn.sm{padding:8px 16px;min-height:40px;font-size:14px;box-shadow:none}
+/* The section navigation uses the same hamburger dropdown at every viewport width. */
+.ico.bg{display:inline-block;flex:0 0 40px}
 @media (max-width:880px){
-  .ico.bg{display:inline-block}
-  .menu{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 18px;box-shadow:var(--shadow)}
-  .menu.open{display:flex}
-  .menu a{padding:12px 0;border-radius:0;border-bottom:1px solid var(--line)}
-  .menu a:last-child{border:0}
   .gh{display:inline-flex;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%;font-size:0}
   .gh svg{width:19px;height:19px}
   .gh span{display:none}
   .tools>.btn{display:none}
 }
-@media (min-width:881px){.ico.bg{display:none}}
 
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0 0}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px;font-weight:500}
